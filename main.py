@@ -10,7 +10,7 @@ weather_url = "https://api.weatherapi.com/v1/current.json"
 def get_weather(city_name):    
     weather_params = {
         "key": API_KEY,
-        "q": "london"
+        "q": city_name
     }
     response_weather = requests.get(weather_url, params=weather_params)
     return response_weather.json()
@@ -26,5 +26,9 @@ def print_weather(data):
     print(f'humidity: {data["current"]["humidity"]}')
     print(f'cloudy: {data["current"]["cloud"]}')
 
-weather = get_weather("london")
-print_weather(weather)
+while True:
+    city_name = input("city: ").lower()
+    if city_name == "выход":
+        break
+    current = get_weather(city_name)
+    print_weather(current)
