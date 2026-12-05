@@ -1,0 +1,31 @@
+{
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "timezone": "Europe/Paris",
+        "timezone_offset": 3600,
+        "data": [
+            {
+                "dt": 1796036400,
+                "sunrise": 1796022000,
+                "sunset": 1796054400,
+                "temp": 279.45,
+                "feels_like": 277.10,
+                "pressure": 1011,
+                "humidity": 78,
+                "dew_point": 275.90,
+                "uvi": 0.8,
+                "clouds": 75,
+                "visibility": 10000,
+                "wind_speed": 5.1,
+                "wind_deg": 240,
+                "weather": [
+                    {
+                        "id": 803,
+                        "main": "Clouds",
+                        "description": "broken clouds",
+                        "icon": "04d"
+                    }
+                ]
+            }
+        ]
+    }

@@ -1,0 +1,31 @@
+{
+        "lat": 40.7128,
+        "lon": -74.0060,
+        "timezone": "America/New_York",
+        "timezone_offset": -18000,
+        "data": [
+            {
+                "dt": 1796058000,
+                "sunrise": 1796040300,
+                "sunset": 1796074200,
+                "temp": 275.90,
+                "feels_like": 272.30,
+                "pressure": 1022,
+                "humidity": 52,
+                "dew_point": 266.20,
+                "uvi": 1.9,
+                "clouds": 0,
+                "visibility": 10000,
+                "wind_speed": 6.7,
+                "wind_deg": 310,
+                "weather": [
+                    {
+                        "id": 800,
+                        "main": "Clear",
+                        "description": "sky is clear",
+                        "icon": "01d"
+                    }
+                ]
+            }
+        ]
+    }
