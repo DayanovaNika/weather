@@ -13,7 +13,18 @@ def get_weather(city_name):
         "q": city_name
     }
     response_weather = requests.get(weather_url, params=weather_params)
+    code = response_weather.status_code
+
+    if code == 400:
+        raise ValueError("Ошибка: город не найден или неверный запрос")
+    elif code == 401: 
+        raise PermissionError("Ошибка: неверный API-ключ")
+    elif code == 403: 
+        raise PermissionError("Ошибка: доступ запрещён")
+    elif code != 200:
+        raise ValueError(f"Ошибка: {code}")
     return response_weather.json()
+
 
 def print_weather(data):
     print(f'city: {data["location"]["name"]}')
@@ -32,3 +43,4 @@ while True:
         break
     current = get_weather(city_name)
     print_weather(current)
+
