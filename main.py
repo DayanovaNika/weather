@@ -6,13 +6,13 @@ load_dotenv()
 API_KEY = os.getenv("WEATHER_KEY")    
 
 weather_url = "https://api.weatherapi.com/v1/current.json"
-
+test_url = "http://localhost:8001"
 def get_weather(city_name):    
     weather_params = {
         "key": API_KEY,
         "q": city_name
     }
-    response_weather = requests.get(weather_url, params=weather_params)
+    response_weather = requests.get(weather_url, params=weather_params, timeout=10)
     code = response_weather.status_code
 
     if code == 400:
@@ -41,6 +41,20 @@ while True:
     city_name = input("city: ").lower()
     if city_name == "выход":
         break
-    current = get_weather(city_name)
-    print_weather(current)
+
+
+    try:
+        current = get_weather(city_name)
+    except requests.exceptions.Timeout:
+        print("Сервер не отвечает")
+    except requests.exceptions.ConnectionError:
+        print("Плохое соединение")
+    except KeyError as error:
+        print(f"В ответе нет нужного значения: {error}")
+    except ValueError as error:
+        print(error)
+    else:
+        print_weather(current)
+    finally:
+        print("Попробуйте позже")
 
