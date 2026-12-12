@@ -1,0 +1,25 @@
+
+class Chicken:
+    def __init__(self,age,color,sleep):
+        self.age = age
+        self.color = color
+        self.sleep = sleep
+    def move(self):
+        print("Курица ходит на двух лапах")
+    def sound(self):
+        print("Ко-ко-ко")
+    def night(self):
+        print("Курица хочет спать")
+
+
+class Dinosaur(Chicken):
+        def __init__(self, age, color,sleep):
+            super().__init__(age, color,sleep)
+        def move(self):
+            print("Динозавр громко бегает на двух лапах")
+        def hunt(self):
+            print("Динозавр охотится")
+        def night(self):
+            print("Динозавр хочет спать")
+        
+
