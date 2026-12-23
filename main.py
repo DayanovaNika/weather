@@ -68,6 +68,7 @@ class WeatherApp:
             # finally:
             #     print("Попробуйте позже")
 
-my_weather_handler = WeatherHandler(os.getenv("WEATHER_KEY"))
-my_weather_app = WeatherApp(my_weather_handler)
-my_weather_app.runner()
+if __name__ == "__main__":
+    my_weather_handler = WeatherHandler(os.getenv("WEATHER_KEY"))
+    my_weather_app = WeatherApp(my_weather_handler)
+    my_weather_app.runner()
